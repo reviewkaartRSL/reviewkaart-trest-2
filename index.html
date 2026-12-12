@@ -192,7 +192,7 @@ footer{padding-bottom:90px}}
 .save:empty{visibility:hidden}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr);gap:12px}.stat{padding:18px 10px}.big{font-size:2.1rem}.scene{min-height:400px;margin-bottom:30px}.stage{height:400px;margin-top:90px;transform:scale(.92);transform-origin:bottom center}.step:hover,.wy:hover{transform:none}.cfg{padding:28px 16px}.tot{font-size:3.4rem}.contact{padding:40px 18px}.links a{width:100%}.glow{display:none}}
 @media(max-width:380px){.pill{padding:9px 15px}nav .btn{padding:8px 14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*:not(.ph):not(.ph *):not(.rip){animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 /* v2: verfijning en animaties */
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
@@ -354,7 +354,23 @@ footer p{margin:0}
 .bar a{display:flex;align-items:center;justify-content:center;gap:8px}
 @media(max-width:800px){section{padding:60px 0}.st{padding:26px 0 24px}.hero{padding-top:40px}.hg>div:first-child>p{margin-inline:auto}.scene{min-height:400px;margin:10px 0 76px}.bub{left:50%;bottom:-28%}.ring{width:230px;height:230px;margin:-115px}.f1{top:-6%;right:-2%}.f2{display:none}.stats{gap:12px}.stat{padding:20px 10px}.big{font-size:2.2rem}.how{gap:20px;margin-top:20px}.cfg{padding:32px 18px 28px}.tot{font-size:3.8rem}.pills{gap:8px}.pill{min-width:0;padding:10px 17px}.pm{gap:6px}.pm span{padding:6px 10px;font-size:.74rem}.contact{padding:44px 18px}footer{padding-bottom:96px}}
 @media(hover:none){.stat:hover,.wy:hover,.step:hover .bx,.pill:hover{translate:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.ring{display:none}.scr{opacity:1}.step::after{transform:none}}
+@media(prefers-reduced-motion:reduce){*:not(.ph):not(.ph *):not(.rip),*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.ring{display:none}.step::after{transform:none}}
+/* v3: gsm-weergave */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.aurora i{will-change:transform}
+@media(max-width:800px){
+.aurora i{filter:blur(60px);opacity:.35;animation-name:drift-m}
+.scene{margin-bottom:150px}
+.bub{left:50%;right:auto;bottom:auto;top:calc(100% + 22px);width:min(280px,84vw);transform:translateX(-50%);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center}
+.bub small{justify-content:center}
+.fl{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.stage{transform:none}
+.mq div{animation-duration:30s}
+}
+@keyframes drift-m{50%{transform:translate(6vw,5vh) scale(1.15)}}
+@media(hover:none){.btn:hover,.links a:hover{transform:none}.btn:hover .ico{transform:none}.tg:hover{transform:none}.mq:hover div{animation-play-state:running}.sp:hover::before{opacity:0}}
+.sign.touch{transition:transform .2s var(--ease)}
 </style>
 </head>
 <body>
@@ -387,7 +403,7 @@ footer p{margin:0}
 <header class="hero" id="top"><div class="wrap hg">
 <div>
 <span class="tag"><i class="dot"></i>Regio Roeselare</span>
-<h1>Meer <span class="rb">Google-reviews</span>, met één <span class="word rb" id="word">tik</span></h1>
+<h1>Meer <span class="rb">Google-reviews</span> met één <span class="word rb" id="word">tik</span></h1>
 <p>Een slimme reviewkaart met NFC-chip. Tevreden klanten houden hun gsm tegen de kaart en zitten meteen op jouw Google-reviewpagina. Wij zetten alles voor je op.</p>
 <div class="cta"><a class="btn" href="#prijs">Bestel vanaf €25<svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn ghost" href="#hoe">Bekijk hoe het werkt</a></div>
 <div class="chips"><span><i class="ck"></i>Wij zetten het op</span><span><i class="ck"></i>Bancontact &amp; Visa</span><span><i class="ck"></i>Lokaal</span></div>
@@ -415,7 +431,7 @@ footer p{margin:0}
 <section id="hoe"><div class="wrap">
 <span class="eyebrow reveal">Hoe het werkt</span>
 <h2 class="reveal">Wat is een <span class="rb">Google-reviewkaart</span>?</h2>
-<p class="lead reveal">Een snelkoppeling naar je Google-beoordelingspagina: geen zoeken, geen app, gewoon tikken.</p>
+<p class="lead reveal">Een snelkoppeling naar je Google-reviewpagina: geen zoeken, geen app, gewoon tikken.</p>
 <div class="how">
 <div><div class="stage reveal"><div class="c cimg" role="img" aria-label="Reviewkaart: tik je gsm tegen de kaart"></div><i class="rip"></i>
 <div class="ph" aria-hidden="true"><div class="scr"><div class="sb"><span>9:41</span><span>5G <i></i></span></div><div class="tt">Hofnar</div><div class="us"><div class="av">S</div><div><b>Sarah D.</b><small>Openbaar posten op Google ⓘ</small></div></div><div class="s"><b>☆</b><b>☆</b><b>☆</b><b>☆</b><b>☆</b></div><div class="ta"><span class="ph0">Deel informatie over de ervaringen die je met deze plaats hebt</span><span class="ln l1">Topfeest! De dj en de</span><span class="ln l2">techniek waren perfect 👌</span></div><div class="ph1"><i></i>Foto's en video's toevoegen</div><div class="q"><p>Hoe zou je de prijs omschrijven die je hebt betaald? <small>(Bèta)</small></p><div class="ch"><span class="c1">Goede prijs</span><span>Redelijke prijs</span><span>Te duur</span></div></div><div class="ft"><span>Annuleren</span><div class="ok">Posten</div></div><div class="dn"><i>✓</i><b>Bedankt voor je review!</b><span class="st">★★★★★</span><small>Je review voor Hofnar is geplaatst</small></div></div></div></div>
@@ -516,6 +532,13 @@ var c=t.querySelector("[data-n]");if(c){var n=+c.dataset.n,t0=performance.now();
 var sc=$("scene"),sg=$("sign"),lt;
 sc.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;clearTimeout(lt);var r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sg.classList.add("live");sg.style.transform="rotateY("+x*26+"deg) rotateX("+(-y*26)+"deg)";sg.style.setProperty("--gx",(50+x*90)+"%");sg.style.setProperty("--gy",(50+y*90)+"%")});
 sc.addEventListener("pointerleave",function(){sg.style.transform="";lt=setTimeout(function(){sg.classList.remove("live")},400)});
+function tilt(x,y){sg.classList.add("live","touch");sg.style.transform="rotateY("+x*26+"deg) rotateX("+(-y*26)+"deg)";sg.style.setProperty("--gx",(50+x*90)+"%");sg.style.setProperty("--gy",(50+y*90)+"%")}
+function untilt(){sg.style.transform="";clearTimeout(lt);lt=setTimeout(function(){sg.classList.remove("live","touch")},400)}
+sc.addEventListener("touchstart",function(e){var t=e.touches[0],r=sc.getBoundingClientRect();clearTimeout(lt);tilt((t.clientX-r.left)/r.width-.5,(t.clientY-r.top)/r.height-.5)},{passive:true});
+sc.addEventListener("touchmove",function(e){var t=e.touches[0],r=sc.getBoundingClientRect();tilt(Math.max(-.5,Math.min(.5,(t.clientX-r.left)/r.width-.5)),Math.max(-.5,Math.min(.5,(t.clientY-r.top)/r.height-.5)))},{passive:true});
+sc.addEventListener("touchend",untilt);sc.addEventListener("touchcancel",untilt);
+// Android: kaart volgt de kanteling van de gsm (iPhone vraagt hiervoor toestemming, dus daar niet)
+if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=="function"&&matchMedia("(hover:none)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var b0=null,go=0;addEventListener("deviceorientation",function(e){if(e.beta==null)return;if(b0===null)b0=e.beta;var x=Math.max(-.5,Math.min(.5,(e.gamma||0)/40)),y=Math.max(-.5,Math.min(.5,(e.beta-b0)/40));if(Math.abs(x)+Math.abs(y)<.04){if(go){go=0;untilt()}return}go=1;var r=sc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;clearTimeout(lt);tilt(x*.6,y*.6)})}
 // lichtvlek op de kaarten
 [].forEach.call(document.querySelectorAll(".sp"),function(el){el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")})});
 // glow, voortgang en navigatie
