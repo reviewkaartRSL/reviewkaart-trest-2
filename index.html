@@ -197,7 +197,7 @@ footer{padding-bottom:90px}}
   <div>
     <span class="tag">📍 Regio Roeselare</span>
     <h1>Meer <span class="rb">Google-reviews</span>, met één <span class="word rb" id="word">tik</span></h1>
-    <p>Een slimme reviewkaart met NFC en QR-code. Tevreden klanten houden hun gsm tegen de kaart en zitten meteen op jouw Google-reviewpagina. Wij zetten alles voor je op.</p>
+    <p>Een slimme reviewkaart met NFC-chip. Tevreden klanten houden hun gsm tegen de kaart en zitten meteen op jouw Google-reviewpagina. Wij zetten alles voor je op.</p>
     <div class="cta"><a class="btn" href="#prijs">Bestel vanaf €25</a><a class="btn ghost" href="#hoe">Bekijk hoe het werkt</a></div>
     <div class="chips"><span>✓ Wij zetten het op</span><span>✓ Bancontact &amp; Visa</span><span>✓ Lokaal</span></div>
   </div>
@@ -222,7 +222,7 @@ footer{padding-bottom:90px}}
     <div class="stage reveal"><div class="c cimg" role="img" aria-label="Reviewkaart: tik je gsm tegen de kaart"></div><i class="rip"></i>
       <div class="ph" aria-hidden="true"><div class="scr"><div class="sb"><span>9:41</span><span>5G <i></i></span></div><div class="tt">Hofnar</div><div class="us"><div class="av">S</div><div><b>Sarah D.</b><small>Openbaar posten op Google ⓘ</small></div></div><div class="s"><b>☆</b><b>☆</b><b>☆</b><b>☆</b><b>☆</b></div><div class="ta"><span class="ph0">Deel informatie over de ervaringen die je met deze plaats hebt</span><span class="ln l1">Topfeest! De dj en de</span><span class="ln l2">techniek waren perfect 👌</span></div><div class="ph1"><i></i>Foto's en video's toevoegen</div><div class="q"><p>Hoe zou je de prijs omschrijven die je hebt betaald? <small>(Bèta)</small></p><div class="ch"><span class="c1">Goede prijs</span><span>Redelijke prijs</span><span>Te duur</span></div></div><div class="ft"><span>Annuleren</span><div class="ok">Posten</div></div><div class="dn"><i>✓</i><b>Bedankt voor je review!</b><span class="st">★★★★★</span><small>Je review voor Hofnar is geplaatst</small></div></div></div></div>
     <div>
-      <div class="step glass reveal"><div class="num">1</div><div><h3>Tik of scan</h3><p>Je klant houdt zijn telefoon tegen de kaart (NFC-chip).</p></div></div>
+      <div class="step glass reveal"><div class="num">1</div><div><h3>Tik met je gsm</h3><p>Je klant houdt zijn telefoon tegen de kaart (NFC-chip).</p></div></div>
       <div class="step glass reveal"><div class="num">2</div><div><h3>Direct open</h3><p>Op de telefoon opent meteen jouw Google-reviewvenster, zonder eerst te hoeven zoeken.</p></div></div>
       <div class="step glass reveal"><div class="num">3</div><div><h3>Review plaatsen</h3><p>De klant geeft direct sterren en een korte reactie.</p></div></div>
       <div class="setup glass reveal"><span>🛠️</span><p><b>Wij zetten het voor je op.</b> We koppelen de kaart aan jouw Google-reviewpagina, zodat ze meteen klaar is voor gebruik.</p></div>
@@ -251,7 +251,7 @@ footer{padding-bottom:90px}}
 <section id="faq"><div class="wrap">
   <h2 class="reveal">Veelgestelde vragen</h2>
   <div class="faq">
-    <details class="glass reveal"><summary>Heeft mijn klant een app nodig?</summary><p>Nee. De NFC-functie en de camera zitten al in de meeste moderne gsm’s. Een tik of scan is genoeg.</p></details>
+    <details class="glass reveal"><summary>Heeft mijn klant een app nodig?</summary><p>Nee. De NFC-functie zit al in de meeste moderne gsm’s. Eén tik is genoeg.</p></details>
     <details class="glass reveal"><summary>Wie zet de kaart op?</summary><p>Dat doen wij. We koppelen de kaart aan jouw Google-reviewpagina, zodat je ze meteen kunt gebruiken.</p></details>
     <details class="glass reveal"><summary>Hoe kan ik betalen?</summary><p>Via een veilige betaallink met Bancontact of Visa.</p></details>
     <details class="glass reveal"><summary>Voor wie verkopen jullie?</summary><p>Voor winkels en zaken in Roeselare en omgeving.</p></details>
@@ -284,7 +284,7 @@ var h="";for(var k=0;k<2;k++)R.forEach(function(r){h+='<div class="rev glass"><d
 // review-bubbel bij de kaart
 var bi=0;function bub(){var r=R[bi%R.length];$("bub").innerHTML='<div class="st">★★★★★</div><p>“'+r[0]+'”</p><small>'+r[1]+'</small>';bi++}bub();setInterval(bub,4500);
 // wisselend woord
-var W=["tik","scan","gsm","klik"],wi=0,w=$("word");setInterval(function(){wi=(wi+1)%4;w.textContent=W[wi];w.style.animation="none";void w.offsetWidth;w.style.animation=""},2000);
+var W=["tik","gsm","klik"],wi=0,w=$("word");setInterval(function(){wi=(wi+1)%3;w.textContent=W[wi];w.style.animation="none";void w.offsetWidth;w.style.animation=""},2000);
 // prijskiezer
 var cur=1,tot=$("tot"),shown=25;
 function anim(to){var from=shown,t0=performance.now();(function f(t){var p=Math.min((t-t0)/500,1);shown=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));tot.textContent="€"+shown;if(p<1)requestAnimationFrame(f)})(t0)}
