@@ -526,11 +526,10 @@ var cur=1,tot=$("tot"),shown=25;
 function anim(to){var from=shown,t0=performance.now();(function f(t){var p=Math.min((t-t0)/500,1);shown=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));tot.textContent="€"+shown;if(p<1)requestAnimationFrame(f)})(t0)}
 function pick(n){cur=n;[].forEach.call(document.querySelectorAll(".pill"),function(b){b.classList.toggle("on",+b.dataset.n===n)});
 var pay=$("pay"),s=$("save");
-if(n===5){tot.textContent="…";shown=0;s.textContent="";pay.textContent="Vraag je prijs";pay.href="mailto:"+MAIL+"?subject=Prijs%20voor%205%20of%20meer%20kaarten";pay.removeAttribute("target");return}
 anim(PRICE[n]);var sv=25*n-PRICE[n];s.textContent=sv>0?"Je bespaart €"+sv:"";
 if(PAY[n]){pay.href=PAY[n];pay.textContent="Betaal nu";pay.target="_blank";pay.rel="noopener"}
 else{pay.textContent="Bestel "+n+(n>1?" kaarten":" kaart");pay.href="mailto:"+MAIL+"?subject=Bestelling%20"+n+"%20reviewkaart(en)&body=Hallo%20Georges%2C%20ik%20wil%20graag%20"+n+"%20reviewkaart(en)%20bestellen."}}
-var ph="";[1,2,3,4,5].forEach(function(n){ph+='<button class="pill" data-n="'+n+'">'+(n===5?"5+":n)+'</button>'});$("pills").innerHTML=ph;
+var ph="";[1,2,3,4].forEach(function(n){ph+='<button class="pill" data-n="'+n+'">'+n+'</button>'});$("pills").innerHTML=ph;
 [].forEach.call(document.querySelectorAll(".pill"),function(b){b.onclick=function(){pick(+b.dataset.n)}});pick(1);
 // band met soorten zaken
 var Z=["Bakkerij","Kapsalon","Restaurant","Café","Garage","Schoonheidssalon","Kledingwinkel","Tandarts","Bloemenwinkel","Slagerij","B&amp;B","Fietsenwinkel"],zh="";
