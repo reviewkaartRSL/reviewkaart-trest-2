@@ -192,7 +192,7 @@ footer{padding-bottom:90px}}
 .save:empty{visibility:hidden}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr);gap:12px}.stat{padding:18px 10px}.big{font-size:2.1rem}.scene{min-height:400px;margin-bottom:30px}.stage{height:400px;margin-top:90px;transform:scale(.92);transform-origin:bottom center}.step:hover,.wy:hover{transform:none}.cfg{padding:28px 16px}.tot{font-size:3.4rem}.contact{padding:40px 18px}.links a{width:100%}.glow{display:none}}
 @media(max-width:380px){.pill{padding:9px 15px}nav .btn{padding:8px 14px}}
-@media(prefers-reduced-motion:reduce){*:not(.ph):not(.ph *):not(.rip){animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 /* v2: verfijning en animaties */
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
@@ -354,7 +354,7 @@ footer p{margin:0}
 .bar a{display:flex;align-items:center;justify-content:center;gap:8px}
 @media(max-width:800px){section{padding:60px 0}.st{padding:26px 0 24px}.hero{padding-top:40px}.hg>div:first-child>p{margin-inline:auto}.scene{min-height:400px;margin:10px 0 76px}.bub{left:50%;bottom:-28%}.ring{width:230px;height:230px;margin:-115px}.f1{top:-6%;right:-2%}.f2{display:none}.stats{gap:12px}.stat{padding:20px 10px}.big{font-size:2.2rem}.how{gap:20px;margin-top:20px}.cfg{padding:32px 18px 28px}.tot{font-size:3.8rem}.pills{gap:8px}.pill{min-width:0;padding:10px 17px}.pm{gap:6px}.pm span{padding:6px 10px;font-size:.74rem}.contact{padding:44px 18px}footer{padding-bottom:96px}}
 @media(hover:none){.stat:hover,.wy:hover,.step:hover .bx,.pill:hover{translate:none}}
-@media(prefers-reduced-motion:reduce){*:not(.ph):not(.ph *):not(.rip),*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.ring{display:none}.step::after{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.ring{display:none}.scr{opacity:1}.step::after{transform:none}}
 /* v3: gsm-weergave */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent}
@@ -371,6 +371,17 @@ body{-webkit-tap-highlight-color:transparent}
 @keyframes drift-m{50%{transform:translate(6vw,5vh) scale(1.15)}}
 @media(hover:none){.btn:hover,.links a:hover{transform:none}.btn:hover .ico{transform:none}.tg:hover{transform:none}.mq:hover div{animation-play-state:running}.sp:hover::before{opacity:0}}
 .sign.touch{transition:transform .2s var(--ease)}
+/* demo zonder CSS-animatie: vaste standen die JS doorloopt */
+.stage.js .ph,.stage.js .rip{animation:none!important}
+.stage.js .rip{opacity:0}
+.scr.k1 .s b::after{opacity:1}
+.scr.k2 .ta{border-color:#1a73e8;box-shadow:inset 0 0 0 .5px #1a73e8}
+.scr.k2 .ph0{opacity:0}
+.scr.k2 .l1{clip-path:inset(0 0 0 0)}
+.scr.k3 .l2{clip-path:inset(0 0 0 0)}
+.scr.k3 .ok{background:#1a73e8;color:#fff}
+.scr.k4 .ch .c1{background:#d3e3fd;border-color:#d3e3fd;color:#0b57d0}
+.scr.k5 .dn{opacity:1}
 </style>
 </head>
 <body>
@@ -558,6 +569,25 @@ if(d.classList.contains("op")){d.classList.remove("op");a=p.animate({height:[p.o
 else{d.open=true;d.classList.add("op");a=p.animate({height:["0px",p.offsetHeight+"px"],paddingBottom:["0px","20px"],opacity:[0,1]},{duration:320,easing:"ease"})}})});
 // thema
 $("tg").onclick=function(){var r=document.documentElement,d=(r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+// demo met de gsm: zelf afspelen als de CSS-animaties stilstaan
+// (bv. wanneer "beweging beperken" aanstaat op de gsm)
+(function(){var stg=document.querySelector(".stage"),phn=stg.querySelector(".ph"),scn=stg.querySelector(".scr"),zicht=false,bezig=false;
+new IntersectionObserver(function(e){zicht=e[0].isIntersecting;if(zicht)kijk()},{threshold:.1}).observe(stg);
+function kijk(){if(bezig)return;
+if(getComputedStyle(phn).animationName==="none")return start();
+if(!phn.getAnimations)return;
+var a=phn.getAnimations()[0];if(!a)return start();var t0=a.currentTime;
+setTimeout(function(){var b=phn.getAnimations()[0];if(!b||b.currentTime===t0)start()},500)}
+function start(){if(bezig)return;bezig=true;stg.classList.add("js");
+var S=[3.8,4.3,5,5.7,6.3],t0=performance.now();
+(function f(nu){if(!zicht){scn.style.opacity=0;return requestAnimationFrame(f)}
+var t=((nu-t0)/1000)%8,p=t<.64?0:t<2.24?(t-.64)/1.6:t<6.88?1:1-(t-6.88)/1.12,
+e=p<.5?2*p*p:1-Math.pow(2-2*p,2)/2;
+phn.style.transform="translateY("+(-70+130*e)+"px) rotate("+(-10+10*e)+"deg)";
+scn.style.opacity=t>=2.9&&t<7.6?1:0;
+for(var i=0;i<5;i++)scn.classList.toggle("k"+(i+1),t>=S[i]&&t<7.6);
+requestAnimationFrame(f)})(t0)}
+setTimeout(kijk,1200)})();
 // confetti bij knoppen
 var CF=["#4285f4","#ea4335","#fbbc05","#34a853","#ff5fa2","#7c3aed"];
 document.addEventListener("click",function(e){var b=e.target.closest(".btn");if(!b)return;
