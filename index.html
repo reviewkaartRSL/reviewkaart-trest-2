@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reviewkaarten Roeselare – Georges Vandenberghe</title>
+<meta name="description" content="Meer Google-reviews voor je zaak in Roeselare: een reviewkaart met NFC-chip. Je klant tikt met zijn gsm en zit meteen op je Google-reviewpagina. Wij zetten alles op. Vanaf €25.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Reviewkaart – meer Google-reviews met één tik">
+<meta property="og:description" content="NFC-reviewkaart voor zaken in Roeselare en omgeving. Wij zetten het op. Vanaf €25, betalen met Bancontact of Visa.">
+<meta name="theme-color" content="#0c0922">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#fff9f2;--text:#1b1740;--muted:#585478;--surf:#ffffffcc;--bd:#fff;--nav:#fff9f2ee;--sh:0 25px 60px rgba(80,40,160,.18);
@@ -179,6 +188,19 @@ footer{text-align:center;padding:30px 22px 40px;color:var(--muted);font-size:.9r
 .bar a{flex:1;text-align:center;padding:12px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--surf);border:1px solid var(--bd)}
 .bar a:last-child{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0}
 footer{padding-bottom:90px}}
+/* waarom */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+.wy{padding:28px 24px;border-top:5px solid var(--blue);transition:transform .3s}
+.wy:hover{transform:translateY(-6px)}
+.wy:nth-child(2){border-color:var(--red)}.wy:nth-child(3){border-color:var(--green)}
+.wy .ic{font-size:2.1rem;line-height:1;display:block;margin-bottom:12px}
+.wy h3{font-size:1.15rem;margin-bottom:6px}.wy p{margin:0}
+.step:nth-of-type(4) .num{background:var(--violet)}
+.legal{display:block;margin-top:8px;font-size:.8rem;opacity:.85}
+.legal a{text-decoration:none}
+.save:empty{visibility:hidden}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr);gap:12px}.stat{padding:18px 10px}.big{font-size:2.1rem}.scene{min-height:400px;margin-bottom:30px}.stage{height:400px;margin-top:90px;transform:scale(.92);transform-origin:bottom center}.step:hover,.wy:hover{transform:none}.cfg{padding:28px 16px}.tot{font-size:3.4rem}.contact{padding:40px 18px}.links a{width:100%}.glow{display:none}}
+@media(max-width:380px){.pill{padding:9px 15px}nav .btn{padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -187,118 +209,123 @@ footer{padding-bottom:90px}}
 <div class="aurora"><i></i><i></i><i></i><i></i></div>
 
 <nav><div class="wrap">
-  <a class="logo" href="#top"><b>★</b> Reviewkaart</a>
-  <a class="l" href="#hoe">Hoe het werkt</a><a class="l" href="#prijs">Prijs</a><a class="l" href="#reviews">Reviews</a><a class="l" href="#faq">Vragen</a>
-  <button class="tg" id="tg" aria-label="Wissel licht of donker">🌓</button>
-  <a class="btn" href="#prijs">Bestel</a>
+<a class="logo" href="#top"><b>★</b> Reviewkaart</a>
+<a class="l" href="#hoe">Hoe het werkt</a><a class="l" href="#prijs">Prijs</a><a class="l" href="#waarom">Waarom</a><a class="l" href="#faq">Vragen</a>
+<button class="tg" id="tg" aria-label="Wissel licht of donker">🌓</button>
+<a class="btn" href="#prijs">Bestel</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap hg">
-  <div>
-    <span class="tag">📍 Regio Roeselare</span>
-    <h1>Meer <span class="rb">Google-reviews</span>, met één <span class="word rb" id="word">tik</span></h1>
-    <p>Een slimme reviewkaart met NFC-chip. Tevreden klanten houden hun gsm tegen de kaart en zitten meteen op jouw Google-reviewpagina. Wij zetten alles voor je op.</p>
-    <div class="cta"><a class="btn" href="#prijs">Bestel vanaf €25</a><a class="btn ghost" href="#hoe">Bekijk hoe het werkt</a></div>
-    <div class="chips"><span>✓ Wij zetten het op</span><span>✓ Bancontact &amp; Visa</span><span>✓ Lokaal</span></div>
-  </div>
-  <div class="scene" id="scene">
-    <i class="orb" style="left:4%">⭐</i><i class="orb" style="left:88%;animation-delay:2s">✨</i><i class="orb" style="left:30%;animation-delay:4s">💙</i><i class="orb" style="left:70%;animation-delay:5.5s">⭐</i>
-    <div class="sign" id="sign"><div class="cimg" role="img" aria-label="Google reviewkaart met NFC"></div>
-      <div class="bub glass" id="bub"></div></div>
-  </div>
+<div>
+<span class="tag">📍 Regio Roeselare</span>
+<h1>Meer <span class="rb">Google-reviews</span>, met één <span class="word rb" id="word">tik</span></h1>
+<p>Een slimme reviewkaart met NFC-chip. Tevreden klanten houden hun gsm tegen de kaart en zitten meteen op jouw Google-reviewpagina. Wij zetten alles voor je op.</p>
+<div class="cta"><a class="btn" href="#prijs">Bestel vanaf €25</a><a class="btn ghost" href="#hoe">Bekijk hoe het werkt</a></div>
+<div class="chips"><span>✓ Wij zetten het op</span><span>✓ Bancontact &amp; Visa</span><span>✓ Lokaal</span></div>
+</div>
+<div class="scene" id="scene">
+<i class="orb" style="left:4%">⭐</i><i class="orb" style="left:88%;animation-delay:2s">✨</i><i class="orb" style="left:30%;animation-delay:4s">💙</i><i class="orb" style="left:70%;animation-delay:5.5s">⭐</i>
+<div class="sign" id="sign"><div class="cimg" role="img" aria-label="Google reviewkaart met NFC"></div>
+<div class="bub glass" id="bub"></div></div>
+</div>
 </div></header>
 
 <section style="padding-top:30px"><div class="wrap"><div class="stats">
-  <div class="stat glass reveal"><div class="big"><span>€</span><span data-n="25">0</span></div><span>per kaart</span></div>
-  <div class="stat glass reveal"><div class="big"><span>🛠️</span></div><span>Wij zetten het op</span></div>
-  <div class="stat glass reveal"><div class="big"><span>💳</span></div><span>Bancontact &amp; Visa</span></div>
-  <div class="stat glass reveal"><div class="big"><span>📍</span></div><span>Lokaal in Roeselare</span></div>
+<div class="stat glass reveal"><div class="big"><span>€</span><span data-n="25">0</span></div><span>per kaart</span></div>
+<div class="stat glass reveal"><div class="big"><span>🛠️</span></div><span>Wij zetten het op</span></div>
+<div class="stat glass reveal"><div class="big"><span>💳</span></div><span>Bancontact &amp; Visa</span></div>
+<div class="stat glass reveal"><div class="big"><span>📍</span></div><span>Lokaal in Roeselare</span></div>
 </div></div></section>
 
 <section id="hoe"><div class="wrap">
-  <h2 class="reveal">Wat is een <span class="rb">Google reviewkaart</span>?</h2>
-  <p class="reveal" style="text-align:center;font-size:1.1rem;margin-top:8px">Een Google review kaart werkt als een snelkoppeling naar je Google-beoordelingspagina.</p>
-  <div class="how">
-    <div class="stage reveal"><div class="c cimg" role="img" aria-label="Reviewkaart: tik je gsm tegen de kaart"></div><i class="rip"></i>
-      <div class="ph" aria-hidden="true"><div class="scr"><div class="sb"><span>9:41</span><span>5G <i></i></span></div><div class="tt">Hofnar</div><div class="us"><div class="av">S</div><div><b>Sarah D.</b><small>Openbaar posten op Google ⓘ</small></div></div><div class="s"><b>☆</b><b>☆</b><b>☆</b><b>☆</b><b>☆</b></div><div class="ta"><span class="ph0">Deel informatie over de ervaringen die je met deze plaats hebt</span><span class="ln l1">Topfeest! De dj en de</span><span class="ln l2">techniek waren perfect 👌</span></div><div class="ph1"><i></i>Foto's en video's toevoegen</div><div class="q"><p>Hoe zou je de prijs omschrijven die je hebt betaald? <small>(Bèta)</small></p><div class="ch"><span class="c1">Goede prijs</span><span>Redelijke prijs</span><span>Te duur</span></div></div><div class="ft"><span>Annuleren</span><div class="ok">Posten</div></div><div class="dn"><i>✓</i><b>Bedankt voor je review!</b><span class="st">★★★★★</span><small>Je review voor Hofnar is geplaatst</small></div></div></div></div>
-    <div>
-      <div class="step glass reveal"><div class="num">1</div><div><h3>Tik met je gsm</h3><p>Je klant houdt zijn telefoon tegen de kaart (NFC-chip).</p></div></div>
-      <div class="step glass reveal"><div class="num">2</div><div><h3>Direct open</h3><p>Op de telefoon opent meteen jouw Google-reviewvenster, zonder eerst te hoeven zoeken.</p></div></div>
-      <div class="step glass reveal"><div class="num">3</div><div><h3>Review plaatsen</h3><p>De klant geeft direct sterren en een korte reactie.</p></div></div>
-      <div class="setup glass reveal"><span>🛠️</span><p><b>Wij zetten het voor je op.</b> We koppelen de kaart aan jouw Google-reviewpagina, zodat ze meteen klaar is voor gebruik.</p></div>
-    </div>
-  </div>
+<h2 class="reveal">Wat is een <span class="rb">Google reviewkaart</span>?</h2>
+<p class="reveal" style="text-align:center;font-size:1.1rem;margin-top:8px">Een Google-reviewkaart is een snelkoppeling naar je Google-beoordelingspagina: geen zoeken, geen app, gewoon tikken.</p>
+<div class="how">
+<div class="stage reveal"><div class="c cimg" role="img" aria-label="Reviewkaart: tik je gsm tegen de kaart"></div><i class="rip"></i>
+<div class="ph" aria-hidden="true"><div class="scr"><div class="sb"><span>9:41</span><span>5G <i></i></span></div><div class="tt">Hofnar</div><div class="us"><div class="av">S</div><div><b>Sarah D.</b><small>Openbaar posten op Google ⓘ</small></div></div><div class="s"><b>☆</b><b>☆</b><b>☆</b><b>☆</b><b>☆</b></div><div class="ta"><span class="ph0">Deel informatie over de ervaringen die je met deze plaats hebt</span><span class="ln l1">Topfeest! De dj en de</span><span class="ln l2">techniek waren perfect 👌</span></div><div class="ph1"><i></i>Foto's en video's toevoegen</div><div class="q"><p>Hoe zou je de prijs omschrijven die je hebt betaald? <small>(Bèta)</small></p><div class="ch"><span class="c1">Goede prijs</span><span>Redelijke prijs</span><span>Te duur</span></div></div><div class="ft"><span>Annuleren</span><div class="ok">Posten</div></div><div class="dn"><i>✓</i><b>Bedankt voor je review!</b><span class="st">★★★★★</span><small>Je review voor Hofnar is geplaatst</small></div></div></div></div>
+<div>
+<div class="step glass reveal"><div class="num">1</div><div><h3>Tik met je gsm</h3><p>Je klant houdt zijn telefoon tegen de kaart (NFC-chip).</p></div></div>
+<div class="step glass reveal"><div class="num">2</div><div><h3>Direct open</h3><p>Op de telefoon opent meteen jouw Google-reviewvenster, zonder eerst te hoeven zoeken.</p></div></div>
+<div class="step glass reveal"><div class="num">3</div><div><h3>Review plaatsen</h3><p>De klant geeft direct sterren en een korte reactie.</p></div></div>
+<div class="step glass reveal"><div class="num">4</div><div><h3>Na je bestelling</h3><p>Na je betaling neemt Georges contact met je op om je kaart te koppelen en de levering of afhaling in Roeselare af te spreken.</p></div></div>
+<div class="setup glass reveal"><span>🛠️</span><p><b>Wij zetten het voor je op.</b> We koppelen de kaart aan jouw Google-reviewpagina, zodat ze meteen klaar is voor gebruik.</p></div>
+</div>
+</div>
 </div></section>
 
 <section id="prijs"><div class="wrap">
-  <h2 class="reveal">Hoe meer kaarten, <span class="rb">hoe voordeliger</span></h2>
-  <div class="cfg glass reveal">
-    <p style="margin-bottom:14px">Kies je aantal kaarten</p>
-    <div class="pills" id="pills"></div>
-    <div class="tot rb" id="tot">€25</div>
-    <div class="save" id="save"></div><br>
-    <a class="btn" id="pay" href="#">Bestel</a>
-    <div class="pm"><span class="bc">Bancontact</span><span class="vs">VISA</span></div><p style="margin:10px 0 0;font-size:.85rem">🔒 Veilig betalen met Bancontact of Visa.</p>
-  </div>
+<h2 class="reveal">Hoe meer kaarten, <span class="rb">hoe voordeliger</span></h2>
+<div class="cfg glass reveal">
+<p style="margin-bottom:14px">Kies je aantal kaarten</p>
+<div class="pills" id="pills"></div>
+<div class="tot rb" id="tot">€25</div>
+<div class="save" id="save"></div><br>
+<a class="btn" id="pay" href="#">Bestel</a>
+<div class="pm"><span class="bc">Bancontact</span><span class="vs">VISA</span></div><p style="margin:10px 0 0;font-size:.85rem">🔒 Veilig betalen met Bancontact of Visa.</p>
+</div>
 </div></section>
 
-<section id="reviews"><div class="wrap">
-  <h2 class="reveal">Wat klanten zeggen</h2>
-  <p class="sum reveal"><b>★★★★★</b><br>5 van 5 sterren, 8 reviews</p>
-  <div class="marq"><div class="track" id="track"></div></div>
+<section id="waarom"><div class="wrap">
+<h2 class="reveal">Waarom <span class="rb">Google-reviews</span>?</h2>
+<p class="reveal" style="text-align:center;font-size:1.1rem;margin-top:8px">Tevreden klanten heb je al. De kaart zorgt dat ze het ook laten weten.</p>
+<div class="why">
+<div class="wy glass reveal"><span class="ic">🔎</span><h3>Beter gevonden worden</h3><p>Reviews tellen mee voor hoe zichtbaar je zaak is in Google Zoeken en Google Maps.</p></div>
+<div class="wy glass reveal"><span class="ic">🤝</span><h3>Meer vertrouwen</h3><p>Nieuwe klanten kijken eerst naar je sterren. Recente, echte reviews overtuigen meer dan reclame.</p></div>
+<div class="wy glass reveal"><span class="ic">⚡</span><h3>Zonder drempel</h3><p>Geen link opzoeken of QR-code scannen: één tik en het reviewvenster staat open.</p></div>
+</div>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <h2 class="reveal">Veelgestelde vragen</h2>
-  <div class="faq">
-    <details class="glass reveal"><summary>Heeft mijn klant een app nodig?</summary><p>Nee. De NFC-functie zit al in de meeste moderne gsm’s. Eén tik is genoeg.</p></details>
-    <details class="glass reveal"><summary>Wie zet de kaart op?</summary><p>Dat doen wij. We koppelen de kaart aan jouw Google-reviewpagina, zodat je ze meteen kunt gebruiken.</p></details>
-    <details class="glass reveal"><summary>Hoe kan ik betalen?</summary><p>Via een veilige betaallink met Bancontact of Visa.</p></details>
-    <details class="glass reveal"><summary>Voor wie verkopen jullie?</summary><p>Voor winkels en zaken in Roeselare en omgeving.</p></details>
-  </div>
+<h2 class="reveal">Veelgestelde vragen</h2>
+<div class="faq">
+<details class="glass reveal"><summary>Heeft mijn klant een app nodig?</summary><p>Nee. De NFC-functie zit al in de meeste moderne gsm’s. Eén tik is genoeg.</p></details>
+<details class="glass reveal"><summary>Wie zet de kaart op?</summary><p>Dat doen wij. We koppelen de kaart aan jouw Google-reviewpagina, zodat je ze meteen kunt gebruiken.</p></details>
+<details class="glass reveal"><summary>Werkt het op iPhone en Android?</summary><p>Ja. iPhones vanaf de iPhone XS lezen de kaart zonder app. Op Android-toestellen moet NFC aanstaan, wat bij de meeste toestellen standaard zo is.</p></details>
+<details class="glass reveal"><summary>Wanneer krijg ik mijn kaart?</summary><p>Na je betaling neemt Georges contact met je op. Samen spreken jullie de koppeling en de levering of afhaling in Roeselare af.</p></details>
+<details class="glass reveal"><summary>Hoe kan ik betalen?</summary><p>Via een veilige betaallink met Bancontact of Visa.</p></details>
+<details class="glass reveal"><summary>Voor wie verkopen jullie?</summary><p>Voor winkels en zaken in Roeselare en omgeving.</p></details>
+</div>
 </div></section>
 
 <section><div class="wrap"><div class="contact glass reveal">
-  <h2>Klaar voor meer <span class="rb">reviews</span>?</h2>
-  <p>Contacteer Georges en je kaart is zo geregeld.</p>
-  <div class="links">
-    <a href="tel:+32490165315">📞 +32 490 16 53 15</a>
-    <a href="https://wa.me/32490165315">💬 WhatsApp</a>
-    <a href="mailto:Georges.vdb100@gmail.com?subject=Bestelling%20reviewkaart">✉️ Georges.vdb100@gmail.com</a>
-  </div>
-  <a class="btn" href="#prijs">Bestel nu</a>
+<h2>Klaar voor meer <span class="rb">reviews</span>?</h2>
+<p>Contacteer Georges en je kaart is zo geregeld.</p>
+<div class="links">
+<a href="tel:+32490165315">📞 +32 490 16 53 15</a>
+<a href="https://wa.me/32490165315">💬 WhatsApp</a>
+<a href="mailto:Georges.vdb100@gmail.com?subject=Bestelling%20reviewkaart">✉️ Georges.vdb100@gmail.com</a>
+</div>
+<a class="btn" href="#prijs">Bestel nu</a>
 </div></div></section>
 
-<footer>© <span id="jaar"></span> Georges Vandenberghe · Roeselare</footer>
+<footer>© <span id="jaar"></span> Georges Vandenberghe · Roeselare<span class="legal">Reviewkaart is een initiatief van Hofnar BV · Ovenhoek 25, 8800 Roeselare · btw BE 0672.746.864</span></footer>
 <div class="bar"><a href="tel:+32490165315">📞 Bel</a><a href="#prijs">Bestel nu</a></div>
 
 <script>
-var R=[["Superhandig product! Onze klanten kunnen nu heel eenvoudig een review achterlaten.","Emma Jansen"],["Snelle levering en uitstekende service. Zeker een aanrader voor winkels!","Thomas Peeters"],["Heel tevreden met onze Google Review Card. Werkt perfect!","Lisa Vermeulen"],["Een eenvoudige manier om meer Google-reviews te verzamelen.","Milan Dubois"],["Mooie kaartjes en heel gemakkelijk in gebruik.","Julie Martens"],["Ideaal voor onze winkel. Klanten vinden het superhandig!","Noah Maes"],["Professionele service en een kwaliteitsvol product.","Sarah Willems"],["De NFC-functie werkt perfect. Zeker zijn geld waard!","Lucas De Smet"]];
+var R=[["Eén tik en je klant zit op je Google-reviewpagina.","Zo werkt het"],["Geen app nodig, werkt op iPhone en Android.","Eenvoudig"],["Wij koppelen de kaart aan jouw zaak.","Klaar voor gebruik"]];
 // Plak hier je betaallinks (Mollie of Stripe) tussen de aanhalingstekens
 var PAY={1:"https://buy.stripe.com/00w3cxfEh43KcS6fVQeZ200",2:"https://buy.stripe.com/28E8wR0Jn43K7xM10WeZ201",3:"https://buy.stripe.com/00waEZ8bP6bS2ds6lgeZ202",4:"https://buy.stripe.com/eVq00lfEh9o4bO2aBweZ203"};
 var PRICE={1:25,2:40,3:60,4:75},MAIL="Georges.vdb100@gmail.com";
 function $(i){return document.getElementById(i)}
 $("jaar").textContent=new Date().getFullYear();
-// reviews
-var h="";for(var k=0;k<2;k++)R.forEach(function(r){h+='<div class="rev glass"><div class="st">★★★★★</div><p>“'+r[0]+'”</p><strong>'+r[1]+'</strong></div>'});$("track").innerHTML=h;
 // review-bubbel bij de kaart
-var bi=0;function bub(){var r=R[bi%R.length];$("bub").innerHTML='<div class="st">★★★★★</div><p>“'+r[0]+'”</p><small>'+r[1]+'</small>';bi++}bub();setInterval(bub,4500);
+var bi=0;function bub(){var r=R[bi%R.length];$("bub").innerHTML='<small>✨ '+r[1]+'</small><p>'+r[0]+'</p>';bi++}bub();setInterval(bub,4500);
 // wisselend woord
 var W=["tik","gsm","klik"],wi=0,w=$("word");setInterval(function(){wi=(wi+1)%3;w.textContent=W[wi];w.style.animation="none";void w.offsetWidth;w.style.animation=""},2000);
 // prijskiezer
 var cur=1,tot=$("tot"),shown=25;
 function anim(to){var from=shown,t0=performance.now();(function f(t){var p=Math.min((t-t0)/500,1);shown=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));tot.textContent="€"+shown;if(p<1)requestAnimationFrame(f)})(t0)}
 function pick(n){cur=n;[].forEach.call(document.querySelectorAll(".pill"),function(b){b.classList.toggle("on",+b.dataset.n===n)});
-  var pay=$("pay"),s=$("save");
-  if(n===5){tot.textContent="…";shown=0;s.textContent="";pay.textContent="Vraag je prijs";pay.href="mailto:"+MAIL+"?subject=Prijs%20voor%205%20of%20meer%20kaarten";pay.removeAttribute("target");return}
-  anim(PRICE[n]);var sv=25*n-PRICE[n];s.textContent=sv>0?"Je bespaart €"+sv:"";
-  if(PAY[n]){pay.href=PAY[n];pay.textContent="Betaal nu";pay.target="_blank";pay.rel="noopener"}
-  else{pay.textContent="Bestel "+n+(n>1?" kaarten":" kaart");pay.href="mailto:"+MAIL+"?subject=Bestelling%20"+n+"%20reviewkaart(en)&body=Hallo%20Georges%2C%20ik%20wil%20graag%20"+n+"%20reviewkaart(en)%20bestellen."}}
+var pay=$("pay"),s=$("save");
+if(n===5){tot.textContent="…";shown=0;s.textContent="";pay.textContent="Vraag je prijs";pay.href="mailto:"+MAIL+"?subject=Prijs%20voor%205%20of%20meer%20kaarten";pay.removeAttribute("target");return}
+anim(PRICE[n]);var sv=25*n-PRICE[n];s.textContent=sv>0?"Je bespaart €"+sv:"";
+if(PAY[n]){pay.href=PAY[n];pay.textContent="Betaal nu";pay.target="_blank";pay.rel="noopener"}
+else{pay.textContent="Bestel "+n+(n>1?" kaarten":" kaart");pay.href="mailto:"+MAIL+"?subject=Bestelling%20"+n+"%20reviewkaart(en)&body=Hallo%20Georges%2C%20ik%20wil%20graag%20"+n+"%20reviewkaart(en)%20bestellen."}}
 var ph="";[1,2,3,4,5].forEach(function(n){ph+='<button class="pill" data-n="'+n+'">'+(n===5?"5+":n)+'</button>'});$("pills").innerHTML=ph;
 [].forEach.call(document.querySelectorAll(".pill"),function(b){b.onclick=function(){pick(+b.dataset.n)}});pick(1);
 // reveal + tellers
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)return;x.target.classList.add("in");io.unobserve(x.target);
- var c=x.target.querySelector("[data-n]");if(c){var n=+c.dataset.n,t0=performance.now();(function f(t){var p=Math.min((t-t0)/1400,1);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}})},{threshold:.15});
+var c=x.target.querySelector("[data-n]");if(c){var n=+c.dataset.n,t0=performance.now();(function f(t){var p=Math.min((t-t0)/1400,1);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}})},{threshold:.15});
 [].forEach.call(document.querySelectorAll(".reveal"),function(el,i){el.style.transitionDelay=(i%4)*.1+"s";io.observe(el)});
 // tilt, glow, voortgang
 var sc=$("scene"),sg=$("sign");
@@ -310,8 +337,8 @@ addEventListener("scroll",function(){var d=document.documentElement;$("prog").st
 $("tg").onclick=function(){var r=document.documentElement,d=(r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
 // confetti bij knoppen
 document.addEventListener("click",function(e){var b=e.target.closest(".btn");if(!b)return;
- for(var i=0;i<14;i++){var s=document.createElement("span");s.className="bp";s.textContent=["⭐","✨","💙","🎉"][i%4];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);
-  s.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+(Math.random()*240-120)+"px,"+(Math.random()*-220-20)+"px) rotate(360deg) scale(.4)",opacity:0}],{duration:900,easing:"ease-out"}).onfinish=(function(n){return function(){n.remove()}})(s)}});
+for(var i=0;i<14;i++){var s=document.createElement("span");s.className="bp";s.textContent=["⭐","✨","💙","🎉"][i%4];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);
+s.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+(Math.random()*240-120)+"px,"+(Math.random()*-220-20)+"px) rotate(360deg) scale(.4)",opacity:0}],{duration:900,easing:"ease-out"}).onfinish=(function(n){return function(){n.remove()}})(s)}});
 </script>
 </body>
 </html>
