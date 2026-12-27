@@ -519,9 +519,10 @@ body{-webkit-tap-highlight-color:transparent}
 
 <script>
 var R=[["Eén tik en je klant zit op je Google-reviewpagina.","Zo werkt het"],["Geen app nodig, werkt op iPhone en Android.","Eenvoudig"],["Wij koppelen de kaart aan jouw zaak.","Klaar voor gebruik"]];
+// Actie 3+1 gratis: 4 kaarten voor de prijs van 3, dus 4 gebruikt de betaallink van 3 kaarten (€60)
 // Plak hier je betaallinks (Mollie of Stripe) tussen de aanhalingstekens
-var PAY={1:"https://buy.stripe.com/00w3cxfEh43KcS6fVQeZ200",2:"https://buy.stripe.com/28E8wR0Jn43K7xM10WeZ201",3:"https://buy.stripe.com/00waEZ8bP6bS2ds6lgeZ202",4:"https://buy.stripe.com/eVq00lfEh9o4bO2aBweZ203"};
-var PRICE={1:25,2:40,3:60,4:75},MAIL="Georges.vdb100@gmail.com";
+var PAY={1:"https://buy.stripe.com/00w3cxfEh43KcS6fVQeZ200",2:"https://buy.stripe.com/28E8wR0Jn43K7xM10WeZ201",4:"https://buy.stripe.com/00waEZ8bP6bS2ds6lgeZ202"};
+var PRICE={1:25,2:40,4:60},MAIL="Georges.vdb100@gmail.com";
 function $(i){return document.getElementById(i)}
 $("jaar").textContent=new Date().getFullYear();
 // tips bij de kaart
@@ -533,10 +534,10 @@ var cur=1,tot=$("tot"),shown=25;
 function anim(to){var from=shown,t0=performance.now();(function f(t){var p=Math.min((t-t0)/500,1);shown=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));tot.textContent="€"+shown;if(p<1)requestAnimationFrame(f)})(t0)}
 function pick(n){cur=n;[].forEach.call(document.querySelectorAll(".pill"),function(b){b.classList.toggle("on",+b.dataset.n===n)});
 var pay=$("pay"),s=$("save");
-anim(PRICE[n]);var sv=25*n-PRICE[n];s.textContent=sv>0?"Je bespaart €"+sv:"";
+anim(PRICE[n]);var sv=25*n-PRICE[n];s.textContent=n===4?"4 kaarten, je betaalt er 3":sv>0?"Je bespaart €"+sv:"";
 if(PAY[n]){pay.href=PAY[n];pay.textContent="Betaal nu";pay.target="_blank";pay.rel="noopener"}
 else{pay.textContent="Bestel "+n+(n>1?" kaarten":" kaart");pay.href="mailto:"+MAIL+"?subject=Bestelling%20"+n+"%20reviewkaart(en)&body=Hallo%20Georges%2C%20ik%20wil%20graag%20"+n+"%20reviewkaart(en)%20bestellen."}}
-var ph="";[1,2,3,4].forEach(function(n){ph+='<button class="pill" data-n="'+n+'">'+n+'</button>'});$("pills").innerHTML=ph;
+var ph="";[1,2,4].forEach(function(n){ph+='<button class="pill" data-n="'+n+'">'+(n===4?"3+1 gratis":n)+'</button>'});$("pills").innerHTML=ph;
 [].forEach.call(document.querySelectorAll(".pill"),function(b){b.onclick=function(){pick(+b.dataset.n)}});pick(1);
 // band met soorten zaken
 var Z=["Bakkerij","Kapsalon","Restaurant","Café","Garage","Schoonheidssalon","Kledingwinkel","Tandarts","Bloemenwinkel","Slagerij","B&amp;B","Fietsenwinkel"],zh="";
