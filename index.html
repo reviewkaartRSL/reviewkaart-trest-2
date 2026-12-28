@@ -193,7 +193,7 @@ footer{padding-bottom:90px}}
 .wy h3{font-size:1.15rem;margin-bottom:6px}.wy p{margin:0}
 .step:nth-of-type(4) .num{background:var(--violet)}
 .legal{display:block;margin-top:8px;font-size:.8rem;opacity:.85}
-.legal a{text-decoration:none}
+.legal a{text-decoration:none}.legal a.wl{display:inline-block;padding:8px 4px;text-decoration:underline}
 .save:empty{visibility:hidden}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr);gap:12px}.stat{padding:18px 10px}.big{font-size:2.1rem}.scene{min-height:400px;margin-bottom:30px}.stage{height:400px;margin-top:90px;transform:scale(.92);transform-origin:bottom center}.step:hover,.wy:hover{transform:none}.cfg{padding:28px 16px}.tot{font-size:3.4rem}.contact{padding:40px 18px}.links a{width:100%}.glow{display:none}}
 @media(max-width:380px){.pill{padding:9px 15px}nav .btn{padding:8px 14px}}
@@ -416,6 +416,7 @@ html:not(.kerst) .k{display:none!important}
 .zegel small{font-size:.86rem;color:#ffe09a}
 .kerst .pill[data-n="4"]{border-color:#f4c152}
 .kerst .save{background:#b01e33}
+.btw{margin:0 0 12px;font-size:.9rem;color:var(--muted)}
 .kuitleg{font-size:.86rem;margin:16px auto 0;max-width:380px}
 @media(max-width:800px){.zegel{left:-26px;top:-50px;width:96px;height:96px}.zegel b{font-size:1.5rem}.zegel small{font-size:.76rem}.kerst .hero{padding-top:66px}.kbar{font-size:.85rem}}
 </style>
@@ -518,10 +519,12 @@ html:not(.kerst) .k{display:none!important}
 <p class="lb">Kies je aantal kaarten</p>
 <div class="pills" id="pills"></div>
 <div class="tot rb" id="tot">€25</div>
+<p class="btw">Inclusief btw, gratis levering</p>
 <div class="save" id="save"></div><br>
 <a class="btn" id="pay" href="#">Bestel</a><br>
 <p class="kuitleg k" id="kuitleg" hidden>Op de betaalpagina staan 3 kaarten. Je vierde kaart krijg je er gratis bij.</p>
 <ul class="inc"><li><i class="ck"></i>Kaart met NFC-chip</li><li><i class="ck"></i>Gekoppeld aan jouw Google-reviewpagina</li><li><i class="ck"></i>Persoonlijke service uit Roeselare</li></ul>
+<p class="kuitleg">Als je bestelt, gelden onze <a href="/voorwaarden.html">verkoopsvoorwaarden</a>.</p>
 <div class="pm"><span><svg class="ico"><use href="#i-lock"/></svg>Veilig betalen</span><span>Bancontact</span><span>Visa</span></div>
 </div></div>
 </div></section>
@@ -534,6 +537,7 @@ html:not(.kerst) .k{display:none!important}
 <details class="glass reveal"><summary>Wie zet de kaart op?</summary><p>Dat doen wij. We koppelen de kaart aan jouw Google-reviewpagina, zodat je ze meteen kunt gebruiken.</p></details>
 <details class="glass reveal"><summary>Werkt het op iPhone en Android?</summary><p>Ja. iPhones vanaf de iPhone XS lezen de kaart zonder app. Op Android-toestellen moet NFC aanstaan, wat bij de meeste toestellen standaard zo is.</p></details>
 <details class="glass reveal"><summary>Wanneer krijg ik mijn kaart?</summary><p>Na je betaling neemt Georges contact met je op. Samen spreken jullie de koppeling en de levering of afhaling in Roeselare af.</p></details>
+<details class="glass reveal"><summary>Komen er nog kosten bij?</summary><p>Nee. De prijzen zijn inclusief btw en de levering is gratis.</p></details>
 <details class="glass reveal"><summary>Hoe kan ik betalen?</summary><p>Via een veilige betaallink met Bancontact of Visa.</p></details>
 <details class="glass reveal"><summary>Voor wie verkopen jullie?</summary><p>Voor winkels en zaken in Roeselare en omgeving.</p></details>
 </div>
@@ -553,7 +557,7 @@ html:not(.kerst) .k{display:none!important}
 <footer><a class="logo" href="#top"><i class="mark"><svg><use href="#i-star"/></svg></i>Reviewkaart</a><br>
 <a class="insta" href="https://www.instagram.com/reviewkaart_rsl.be/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@reviewkaart_rsl.be</a>
 <p>© <span id="jaar"></span> Georges Vandenberghe · Roeselare</p>
-<span class="legal">Reviewkaart is een initiatief van Hofnar BV · Ovenhoek 25, 8800 Roeselare · btw BE 0672.746.864</span></footer>
+<span class="legal">Reviewkaart is een initiatief van Hofnar BV · Ovenhoek 25, 8800 Roeselare · btw BE 0672.746.864<br><a class="wl" href="/voorwaarden.html">Verkoopsvoorwaarden</a> · <a class="wl" href="/privacy.html">Privacy</a></span></footer>
 <div class="bar" id="bar"><a href="tel:+32490165315"><svg class="ico"><use href="#i-phone"/></svg>Bel</a><a href="#prijs">Bestel nu</a></div>
 
 <script>
