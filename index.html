@@ -13,6 +13,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+// Kerstspecial 3+1 gratis: stopt vanzelf na deze datum, daarna staat de gewone site er weer
+var KERST_EINDE=new Date("2027-01-05T23:59:59+01:00"),KERST=new Date()<=KERST_EINDE;
+if(KERST){document.documentElement.classList.add("kerst");document.documentElement.dataset.theme="dark"}
+</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#fff9f2;--text:#1b1740;--muted:#585478;--surf:#ffffffcc;--bd:#fff;--nav:#fff9f2ee;--sh:0 25px 60px rgba(80,40,160,.18);
@@ -385,6 +390,34 @@ body{-webkit-tap-highlight-color:transparent}
 .scr.k3 .ok{background:#1a73e8;color:#fff}
 .scr.k4 .ch .c1{background:#d3e3fd;border-color:#d3e3fd;color:#0b57d0}
 .scr.k5 .dn{opacity:1}
+/* kerstspecial */
+html:not(.kerst) .k{display:none!important}
+.kerst .nk{display:none!important}
+:root.kerst{--blue:#2fa866;--red:#e0364a;--yellow:#f4c152;--green:#2f9e5c;--pink:#e5484f;--violet:#b01e33}
+:root.kerst[data-theme="dark"]{--bg:#07170f;--text:#fbf6ea;--muted:#b9cbbd;--surf:#10291dcc;--bd:#f4c15233;--nav:#07170fee}
+:root.kerst[data-theme="light"]{--bg:#fbf6ee;--text:#16301f;--muted:#4f6556;--nav:#fbf6eeee}
+.kerst .rb{background-image:linear-gradient(90deg,var(--red),var(--yellow),var(--blue),var(--yellow),var(--red))}
+.kerst .btn:not(.ghost){background-image:linear-gradient(135deg,#a3172c,#d62f42,#b01e33);box-shadow:0 12px 30px -8px #d62f4299,inset 0 1px 0 #fff5}
+#sneeuw{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.kbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;padding:10px 18px;color:#fff;background:linear-gradient(90deg,#8f1326,#b81f35,#8f1326);font-size:.92rem;font-weight:600;text-align:center;text-decoration:none}
+.kbar b{color:#ffe09a}
+.kbar span{font-weight:500;opacity:.92}
+.kerst .hero{position:relative}
+.lampjes{position:absolute;top:0;left:0;right:0;height:46px;overflow:hidden;pointer-events:none;display:flex}
+.lampjes i{position:relative;flex:none;width:120px;height:46px}
+.lampjes i::before{content:"";position:absolute;left:0;right:0;top:-22px;height:40px;border:solid color-mix(in srgb,var(--text) 38%,transparent);border-width:0 0 2px;border-radius:50%}
+.lampjes u{position:absolute;width:9px;height:14px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--l);box-shadow:0 0 14px 3px var(--l);animation:lamp 2.8s ease-in-out infinite}
+.lampjes u:nth-child(1){left:22px;top:14px;--l:#f4c152}
+.lampjes u:nth-child(2){left:56px;top:18px;--l:#e0364a;animation-delay:-.9s}
+.lampjes u:nth-child(3){left:90px;top:14px;--l:#37b873;animation-delay:-1.8s}
+@keyframes lamp{50%{opacity:.35;box-shadow:0 0 4px 0 var(--l)}}
+.zegel{position:absolute;z-index:4;top:-62px;left:-62px;width:112px;height:112px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;font-weight:800;line-height:1.05;background:radial-gradient(circle at 32% 28%,#ea5262,#b01e33 65%);border:3px solid #f4c152;box-shadow:0 14px 30px -8px #000a;rotate:-10deg;animation:wob 3s ease-in-out infinite}
+.zegel b{font-size:1.75rem;letter-spacing:-.03em}
+.zegel small{font-size:.86rem;color:#ffe09a}
+.kerst .pill[data-n="4"]{border-color:#f4c152}
+.kerst .save{background:#b01e33}
+.kuitleg{font-size:.86rem;margin:16px auto 0;max-width:380px}
+@media(max-width:800px){.zegel{left:-26px;top:-50px;width:96px;height:96px}.zegel b{font-size:1.5rem}.zegel small{font-size:.76rem}.kerst .hero{padding-top:66px}.kbar{font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -408,6 +441,8 @@ body{-webkit-tap-highlight-color:transparent}
 <div class="prog" id="prog"></div><div class="glow" id="glow"></div>
 <div class="aurora"><i></i><i></i><i></i><i></i></div>
 
+<canvas id="sneeuw" class="k" aria-hidden="true"></canvas>
+<a class="kbar k" href="#prijs" data-kerst><b>Kerstspecial: 3+1 gratis</b><span>4 reviewkaarten voor €60, t/m 5 januari</span></a>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#top"><i class="mark"><svg><use href="#i-star"/></svg></i>Reviewkaart</a>
 <a class="l" href="#hoe">Hoe het werkt</a><a class="l" href="#waarom">Waarom</a><a class="l" href="#prijs">Prijs</a><a class="l" href="#faq">Vragen</a>
@@ -415,18 +450,19 @@ body{-webkit-tap-highlight-color:transparent}
 <a class="btn" href="#prijs">Bestel</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap hg">
+<header class="hero" id="top"><div class="lampjes k" id="lampjes" aria-hidden="true"></div><div class="wrap hg">
 <div>
 <span class="tag"><i class="dot"></i>Regio Roeselare</span>
 <h1>Meer <span class="rb">Google-reviews</span> met één <span class="word rb" id="word">tik</span></h1>
 <p>Een slimme reviewkaart met NFC-chip. Tevreden klanten houden hun gsm tegen de kaart en zitten meteen op jouw Google-reviewpagina. Wij zetten alles voor je op.</p>
-<div class="cta"><a class="btn" href="#prijs">Bestel vanaf €25<svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn ghost" href="#hoe">Bekijk hoe het werkt</a></div>
+<div class="cta"><a class="btn k" href="#prijs" data-kerst>Bestel 3+1 gratis<svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn nk" href="#prijs">Bestel vanaf €25<svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn ghost" href="#hoe">Bekijk hoe het werkt</a></div>
 <div class="chips"><span><i class="ck"></i>Wij zetten het op</span><span><i class="ck"></i>Bancontact &amp; Visa</span><span><i class="ck"></i>Lokaal</span></div>
 </div>
 <div class="scene" id="scene">
 <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
 <i class="orb" style="left:4%"></i><i class="orb" style="left:88%;animation-delay:2s;background:var(--blue)"></i><i class="orb" style="left:30%;animation-delay:4s;background:var(--pink)"></i><i class="orb" style="left:70%;animation-delay:5.5s;background:var(--green)"></i>
 <div class="sign" id="sign"><div class="cimg" role="img" aria-label="Google reviewkaart met NFC"></div><i class="glare"></i>
+<div class="zegel k"><b>3+1</b><small>gratis</small></div>
 <span class="fl f1 glass"><svg class="ico"><use href="#i-nfc"/></svg>NFC-chip</span>
 <span class="fl f2 glass"><svg class="ico"><use href="#i-gsm"/></svg>Geen app nodig</span>
 <div class="bub glass" id="bub"></div></div>
@@ -472,8 +508,10 @@ body{-webkit-tap-highlight-color:transparent}
 </div></section>
 
 <section id="prijs"><div class="wrap">
-<span class="eyebrow reveal">Prijs</span>
-<h2 class="reveal">Hoe meer kaarten, <span class="rb">hoe voordeliger</span></h2>
+<span class="eyebrow reveal"><span class="nk">Prijs</span><span class="k">Kerstspecial</span></span>
+<h2 class="reveal nk">Hoe meer kaarten, <span class="rb">hoe voordeliger</span></h2>
+<h2 class="reveal k">Koop 3 kaarten, <span class="rb">krijg er 1 gratis</span></h2>
+<p class="lead reveal k">Vier reviewkaarten voor €60. Geldig t/m 5 januari 2027.</p>
 <div class="cimg reveal" role="img" aria-label="De reviewkaart met NFC-chip" style="width:min(340px,80vw);margin:34px auto 0;border-radius:4.6%;box-shadow:var(--sh),0 0 80px #4285f455"></div>
 <p class="cap reveal">Zo ziet jouw reviewkaart eruit</p>
 <div class="pw reveal"><div class="cfg glass">
@@ -482,6 +520,7 @@ body{-webkit-tap-highlight-color:transparent}
 <div class="tot rb" id="tot">€25</div>
 <div class="save" id="save"></div><br>
 <a class="btn" id="pay" href="#">Bestel</a><br>
+<p class="kuitleg k" id="kuitleg" hidden>Op de betaalpagina staan 3 kaarten. Je vierde kaart krijg je er gratis bij.</p>
 <ul class="inc"><li><i class="ck"></i>Kaart met NFC-chip</li><li><i class="ck"></i>Gekoppeld aan jouw Google-reviewpagina</li><li><i class="ck"></i>Persoonlijke service uit Roeselare</li></ul>
 <div class="pm"><span><svg class="ico"><use href="#i-lock"/></svg>Veilig betalen</span><span>Bancontact</span><span>Visa</span></div>
 </div></div>
@@ -519,10 +558,11 @@ body{-webkit-tap-highlight-color:transparent}
 
 <script>
 var R=[["Eén tik en je klant zit op je Google-reviewpagina.","Zo werkt het"],["Geen app nodig, werkt op iPhone en Android.","Eenvoudig"],["Wij koppelen de kaart aan jouw zaak.","Klaar voor gebruik"]];
-// Actie 3+1 gratis: 4 kaarten voor de prijs van 3, dus 4 gebruikt de betaallink van 3 kaarten (€60)
 // Plak hier je betaallinks (Mollie of Stripe) tussen de aanhalingstekens
-var PAY={1:"https://buy.stripe.com/00w3cxfEh43KcS6fVQeZ200",2:"https://buy.stripe.com/28E8wR0Jn43K7xM10WeZ201",4:"https://buy.stripe.com/00waEZ8bP6bS2ds6lgeZ202"};
-var PRICE={1:25,2:40,4:60},MAIL="Georges.vdb100@gmail.com";
+var PAY={1:"https://buy.stripe.com/00w3cxfEh43KcS6fVQeZ200",2:"https://buy.stripe.com/28E8wR0Jn43K7xM10WeZ201",3:"https://buy.stripe.com/00waEZ8bP6bS2ds6lgeZ202",4:"https://buy.stripe.com/eVq00lfEh9o4bO2aBweZ203"};
+var PRICE={1:25,2:40,3:60,4:75},MAIL="Georges.vdb100@gmail.com",AANTAL=[1,2,3,4];
+// Kerstspecial: 4 kaarten via de betaallink van 3 kaarten (€60)
+if(KERST){PAY[4]=PAY[3];PRICE[4]=PRICE[3];AANTAL=[1,2,4]}
 function $(i){return document.getElementById(i)}
 $("jaar").textContent=new Date().getFullYear();
 // tips bij de kaart
@@ -534,11 +574,12 @@ var cur=1,tot=$("tot"),shown=25;
 function anim(to){var from=shown,t0=performance.now();(function f(t){var p=Math.min((t-t0)/500,1);shown=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));tot.textContent="€"+shown;if(p<1)requestAnimationFrame(f)})(t0)}
 function pick(n){cur=n;[].forEach.call(document.querySelectorAll(".pill"),function(b){b.classList.toggle("on",+b.dataset.n===n)});
 var pay=$("pay"),s=$("save");
-anim(PRICE[n]);var sv=25*n-PRICE[n];s.textContent=n===4?"4 kaarten, je betaalt er 3":sv>0?"Je bespaart €"+sv:"";
+anim(PRICE[n]);var sv=25*n-PRICE[n];s.textContent=KERST&&n===4?"4 kaarten, je betaalt er 3":sv>0?"Je bespaart €"+sv:"";$("kuitleg").hidden=!(KERST&&n===4);
 if(PAY[n]){pay.href=PAY[n];pay.textContent="Betaal nu";pay.target="_blank";pay.rel="noopener"}
 else{pay.textContent="Bestel "+n+(n>1?" kaarten":" kaart");pay.href="mailto:"+MAIL+"?subject=Bestelling%20"+n+"%20reviewkaart(en)&body=Hallo%20Georges%2C%20ik%20wil%20graag%20"+n+"%20reviewkaart(en)%20bestellen."}}
-var ph="";[1,2,4].forEach(function(n){ph+='<button class="pill" data-n="'+n+'">'+(n===4?"3+1 gratis":n)+'</button>'});$("pills").innerHTML=ph;
+var ph="";AANTAL.forEach(function(n){ph+='<button class="pill" data-n="'+n+'">'+(KERST&&n===4?"3+1 gratis":n)+'</button>'});$("pills").innerHTML=ph;
 [].forEach.call(document.querySelectorAll(".pill"),function(b){b.onclick=function(){pick(+b.dataset.n)}});pick(1);
+[].forEach.call(document.querySelectorAll("[data-kerst]"),function(a){a.addEventListener("click",function(){pick(4)})});
 // band met soorten zaken
 var Z=["Bakkerij","Kapsalon","Restaurant","Café","Garage","Schoonheidssalon","Kledingwinkel","Tandarts","Bloemenwinkel","Slagerij","B&amp;B","Fietsenwinkel"],zh="";
 for(var k=0;k<2;k++)Z.forEach(function(z){zh+="<span>"+z+"</span>"});$("mq").innerHTML=zh;
@@ -595,8 +636,19 @@ scn.style.opacity=t>=2.9&&t<7.6?1:0;
 for(var i=0;i<5;i++)scn.classList.toggle("k"+(i+1),t>=S[i]&&t<7.6);
 requestAnimationFrame(f)})(t0)}
 setTimeout(kijk,1200)})();
+// kerstspecial: lampjes en sneeuw
+if(KERST)(function(){var h="";for(var i=0;i<Math.ceil(Math.max(screen.width,innerWidth)/120)+1;i++)h+="<i><u></u><u></u><u></u></i>";$("lampjes").innerHTML=h;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var c=$("sneeuw"),x=c.getContext("2d"),V=[],b,hg,vorig=0;
+function maat(){var d=Math.min(devicePixelRatio||1,2);b=c.clientWidth;hg=c.clientHeight;c.width=b*d;c.height=hg*d;x.setTransform(d,0,0,d,0,0);
+var n=b<800?38:80;while(V.length<n)V.push({x:Math.random(),y:Math.random()*hg,r:1+Math.random()*2.4,f:Math.random()*6.28});V.length=n}
+maat();addEventListener("resize",maat);
+(function f(t){requestAnimationFrame(f);var dt=Math.min((t-vorig)/1000,.05);vorig=t;if(!(dt>0))return;
+x.clearRect(0,0,b,hg);x.fillStyle=document.documentElement.dataset.theme==="light"?"#9db8c4":"#fff";
+V.forEach(function(v){v.y+=(14+v.r*14)*dt;if(v.y>hg+5){v.y=-5;v.x=Math.random()}
+x.globalAlpha=.2+v.r*.17;x.beginPath();x.arc(v.x*b+Math.sin(t/1600+v.f)*14,v.y,v.r,0,6.283);x.fill()})})(0)})();
 // confetti bij knoppen
-var CF=["#4285f4","#ea4335","#fbbc05","#34a853","#ff5fa2","#7c3aed"];
+var CF=KERST?["#e0364a","#f4c152","#2fa866","#ffffff","#b01e33","#ffe09a"]:["#4285f4","#ea4335","#fbbc05","#34a853","#ff5fa2","#7c3aed"];
 document.addEventListener("click",function(e){var b=e.target.closest(".btn");if(!b)return;
 for(var i=0;i<16;i++){var s=document.createElement("span"),g=Math.random()*6.283,d=60+Math.random()*90;s.className="bp";s.style.cssText="left:"+e.clientX+"px;top:"+e.clientY+"px;background:"+CF[i%6];document.body.appendChild(s);
 s.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate("+(Math.cos(g)*d-4)+"px,"+(Math.sin(g)*d-44)+"px) scale(0)",opacity:0}],{duration:700+Math.random()*300,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=(function(n){return function(){n.remove()}})(s)}});
